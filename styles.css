@@ -307,7 +307,7 @@ a[href^="http"]::after {
 }
 
 .facts li {
-  margin-bottom: 2px;
+  margin-bottom: 10px;
 }
 
 .facts li:last-child {
