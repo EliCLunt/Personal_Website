@@ -10,9 +10,18 @@
 
   /* ─── Detect active page ──────────────────────────────────────────── */
   var path = window.location.pathname;
+
+  /* Resolve links relative to this copy (it lives under /archive/) */
+  var BASE = (function () {
+    var segs = path.split('/').filter(Boolean);
+    var i = segs.indexOf('archive');
+    if (i === -1) return '';
+    var rest = segs.slice(i + 1).filter(function (s) { return s !== 'index.html'; });
+    return rest.length ? '../' : '';
+  })();
   // Trim trailing slash, then grab the last path segment
   var section = path.replace(/\/$/, '').split('/').pop();
-  var isHome = (section === '' || section === 'index.html');
+  var isHome = (section === '' || (section === 'index.html' && BASE === ''));
 
   /* ─── Inject shared CSS ───────────────────────────────────────────── */
   var css = [
@@ -62,12 +71,12 @@
     } else {
       var links = NAV_LINKS.map(function (link) {
         var active = (section === link.key) ? ' class="active"' : '';
-        return '<a href="' + link.href + '"' + active + '>' + link.label + '</a>';
+        return '<a href="' + BASE + link.href.replace(/^\//, '') + '"' + active + '>' + link.label + '</a>';
       }).join('');
 
       mount.innerHTML =
         '<header class="site-header">' +
-        '<a href="/" class="site-name">' + SITE_NAME + '</a>' +
+        '<a href="' + BASE + 'index.html" class="site-name">' + SITE_NAME + '</a>' +
         '<div class="header-right">' +
         '<nav class="site-nav" aria-label="Site sections">' + links + '</nav>' +
         SWITCH_HTML +
