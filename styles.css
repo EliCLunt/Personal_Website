@@ -302,16 +302,12 @@ a[href^="http"]::after {
 /* ── Closing list ── */
 .facts {
   margin: 0;
-  padding-left: 22px;
-  list-style: disc;
+  padding-left: 0;
+  list-style: none;
 }
 
 .facts li {
   margin-bottom: 2px;
-}
-
-.facts li::marker {
-  color: var(--muted);
 }
 
 .facts li:last-child {
