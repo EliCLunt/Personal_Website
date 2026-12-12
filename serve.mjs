@@ -23,8 +23,8 @@ const mime = {
 };
 
 const server = createServer(async (req, res) => {
-  let urlPath = req.url.split('?')[0];
-  if (urlPath === '/') urlPath = '/index.html';
+  let urlPath = decodeURIComponent(req.url.split('?')[0]);
+  if (urlPath.endsWith('/')) urlPath += 'index.html';
   const filePath = join(__dirname, urlPath);
   const ext = extname(filePath).toLowerCase();
   const contentType = mime[ext] || 'application/octet-stream';
